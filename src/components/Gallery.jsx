@@ -59,12 +59,30 @@ export default function Gallery() {
     className="block w-full cursor-zoom-in"
     aria-label={`Enlarge: ${item.alt}`}
   >
+  {item.src.endsWith(".mp4")? (
+    <video
+      src={item.src}
+      autoPlay
+      playsInline
+      muted
+      preload="auto"
+      loop
+      className="h-auto w-full transition duration-500 hover:scale-105"
+    />
+  ) : (
     <img
       src={item.src}
       alt={item.alt}
       loading="lazy"
       className="h-auto w-full transition duration-500 hover:scale-105"
     />
+  )}
+    {/* <img
+      src={item.src}
+      alt={item.alt}
+      loading="lazy"
+      className="h-auto w-full transition duration-500 hover:scale-105"
+    /> */}
   </button>
 </figure>
           ))}

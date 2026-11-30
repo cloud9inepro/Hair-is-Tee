@@ -1,4 +1,11 @@
 export const gallery = [
+        // VIDEOS
+  {
+    src: "/gallery/braid-vid.mp4",
+    alt: "Adult braids",
+    category: "Braids",
+  },
+        // PICTURES
   {
     src: "/gallery/silk-press.jpg",
     alt: "Wavy silk press curls",
@@ -83,11 +90,16 @@ export const gallery = [
     alt: "Adult braids",
     category: "Braids",
   },
-  // {
-  //   src: "/gallery/braid-9.jpg",
-  //   alt: "Adult braids",
-  //   category: "Braids",
-  // },
+  {
+    src: "/gallery/braid-17.jpg",
+    alt: "Adult braids",
+    category: "Braids",
+  },
+   {
+    src: "/gallery/braid-18.jpg",
+    alt: "Adult braids",
+    category: "Braids",
+  },
   {
     src: "/gallery/braid-10.jpg",
     alt: "Adult braids",
@@ -176,6 +188,7 @@ export const gallery = [
     alt: "Adult braids",
     category: "Braids",
   },
+  
   
   
   // To add a photo: drop the file in public/gallery/ and add a line:
