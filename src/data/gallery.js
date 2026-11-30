@@ -1,10 +1,10 @@
 export const gallery = [
         // VIDEOS
-  {
-    src: "/gallery/braid-vid.mp4",
-    alt: "Adult braids",
-    category: "Braids",
-  },
+  // {
+  //   src: "/gallery/braid-vid.mp4",
+  //   alt: "Adult braids",
+  //   category: "Braids",
+  // },
         // PICTURES
   {
     src: "/gallery/silk-press.jpg",
