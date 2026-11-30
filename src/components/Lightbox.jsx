@@ -50,12 +50,24 @@ export default function Lightbox({ items, index, onClose, onChange }) {
         </button>
       )}
 
-      <img
-        src={item.src}
-        alt={item.alt}
-        onClick={stop}
-        className="max-h-[88vh] max-w-full rounded-lg object-contain"
-      />
+      {item.type === "video" ? (
+  <video
+    key={item.id}
+    src={item.src}
+    onClick={stop}
+    controls
+    autoPlay
+    playsInline
+    className="max-h-[88vh] max-w-full rounded-lg"
+  />
+) : (
+  <img
+    src={item.src}
+    alt={item.alt}
+    onClick={stop}
+    className="max-h-[88vh] max-w-full rounded-lg object-contain"
+  />
+)}
 
       {total > 1 && (
         <button

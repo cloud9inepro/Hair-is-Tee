@@ -1,17 +1,46 @@
-import { useState } from "react";
-import { gallery } from "../data/gallery";
+import { useEffect, useState } from "react";
+import { fetchGallery } from "../lib/sanity";
 import Lightbox from "./Lightbox";
+// import { gallery } from "../data/gallery";
 
 const PAGE_SIZE = 9;
-const categories = ["All", ...new Set(gallery.map((g) => g.category))];
+// const categories = ["All", ...new Set(gallery.map((g) => g.category))];
 
 export default function Gallery() {
   const [active, setActive] = useState("All");
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [selected, setSelected] = useState(null);
 
+  const [items, setItems] = useState([]);
+const [loading, setLoading] = useState(true);
+
+useEffect(() => {
+  fetchGallery()
+    .then((data) =>
+      setItems(
+        data
+          .filter((d) => (d.mediaType === "video" ? d.video : d.image))
+          .map((d) => ({
+            id: d._id,
+            type: d.mediaType === "video" ? "video" : "image",
+            src:
+              d.mediaType === "video"
+                ? d.video
+                : `${d.image}?w=1200&auto=format`,
+            alt: d.caption || `${d.category} by Hair Is Tee`,
+            category: d.category,
+          }))
+      )
+    )
+    .catch((e) => console.error("Sanity fetch failed:", e))
+    .finally(() => setLoading(false));
+}, []);
+
+const categories = ["All", ...new Set(items.map((g) => g.category))];
+
   const filtered =
-    active === "All" ? gallery : gallery.filter((g) => g.category === active);
+  active === "All" ? items : items.filter((g) => g.category === active);
+
   const shown = filtered.slice(0, visible);
 
   const pick = (cat) => {
@@ -46,43 +75,45 @@ export default function Gallery() {
             </button>
           ))}
         </div>
+        {!loading && items.length === 0 && (
+  <p className="mt-10 text-center text-xl text-ink/60">
+    New photos coming soon.
+  </p>
+)}
 
         {/* Masonry grid */}
         <div className="mt-10 columns-1 gap-4 sm:columns-2 lg:columns-3">
           {shown.map((item, i) => (
-           <figure
-  key={item.src}
+         <figure
+  key={item.id}
   className="mb-4 break-inside-avoid overflow-hidden rounded-xl border border-rose-gold-light/50 bg-white"
 >
   <button
     onClick={() => setSelected(i)}
     className="block w-full cursor-zoom-in"
-    aria-label={`Enlarge: ${item.alt}`}
+    aria-label={`Open: ${item.alt}`}
   >
- {/* {item.src.endsWith(".mp4")? (
-    <video
-      src={item.src}
-      autoPlay
-      playsInline
-      muted
-      preload="auto"
-      loop
-      className="h-auto w-full transition duration-500 hover:scale-105"
-    />
-  ) : (
-    <img
-      src={item.src}
-      alt={item.alt}
-      loading="lazy"
-      className="h-auto w-full transition duration-500 hover:scale-105"
-    />
-  )} */}
-     <img
-      src={item.src}
-      alt={item.alt}
-      loading="lazy"
-      className="h-auto w-full transition duration-500 hover:scale-105"
-    /> 
+    {item.type === "video" ? (
+      <div className="relative">
+        <video
+          src={`${item.src}#t=0.1`}
+          muted
+          playsInline
+          preload="metadata"
+          className="h-auto w-full"
+        />
+        <span className="absolute inset-0 flex items-center justify-center text-5xl text-white drop-shadow-lg">
+          ▶
+        </span>
+      </div>
+    ) : (
+      <img
+        src={item.src}
+        alt={item.alt}
+        loading="lazy"
+        className="h-auto w-full transition duration-500 hover:scale-105"
+      />
+    )}
   </button>
 </figure>
           ))}

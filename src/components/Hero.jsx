@@ -56,10 +56,10 @@ export default function Hero() {
             /> */}
             <video
               ref={videoRef}
-              classname="h-full w-full object-cover object-center"
+              className="h-full w-full object-cover object-center"
               src="/videos/hero.mp4"
               poster="/gallery/hero.jpg"
-              autoplay
+              autoPlay
               muted
               loop
               playsInline
